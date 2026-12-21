@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Facades\Storage;
+
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -37,5 +39,20 @@ class Category extends Model
     public function products(): HasMany
     {
         return $this->hasMany(Product::class);
+    }
+
+    protected static function booted(): void
+    {
+        static::updating(function (Category $category): void {
+            if ($category->isDirty('image') && ($old = $category->getOriginal('image'))) {
+                Storage::disk('public')->delete($old);
+            }
+        });
+
+        static::deleting(function (Category $category): void {
+            if ($category->image) {
+                Storage::disk('public')->delete($category->image);
+            }
+        });
     }
 }

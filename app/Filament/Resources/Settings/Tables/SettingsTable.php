@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Filament\Resources\Settings\Tables;
+
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+
+class SettingsTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('site_name')
+                    ->searchable(),
+                TextColumn::make('phone')
+                    ->searchable(),
+                TextColumn::make('whatsapp')
+                    ->searchable(),
+                TextColumn::make('email')
+                    ->label('Email address')
+                    ->searchable(),
+                TextColumn::make('address')
+                    ->searchable(),
+                TextColumn::make('logo')
+                    ->searchable(),
+                TextColumn::make('home_banner')
+                    ->searchable(),
+                TextColumn::make('about_banner')
+                    ->searchable(),
+                TextColumn::make('contact_banner')
+                    ->searchable(),
+                TextColumn::make('catalogo_banner')
+                    ->searchable(),
+                TextColumn::make('services_banner')
+                    ->searchable(),
+                TextColumn::make('brands_banner')
+                    ->searchable(),
+                TextColumn::make('facebook_url')
+                    ->searchable(),
+                TextColumn::make('instagram_url')
+                    ->searchable(),
+                TextColumn::make('youtube_url')
+                    ->searchable(),
+                TextColumn::make('tiktok_url')
+                    ->searchable(),
+                TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('updated_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                //
+            ])
+            ->recordActions([
+                EditAction::make(),
+            ])
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+}

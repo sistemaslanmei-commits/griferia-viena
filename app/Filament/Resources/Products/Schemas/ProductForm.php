@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Products\Schemas;
 
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
@@ -31,11 +32,27 @@ class ProductForm
                     ->columnSpanFull(),
                 Textarea::make('description')
                     ->columnSpanFull(),
-                TextInput::make('technical_specifications'),
+                KeyValue::make('technical_specifications')
+                    ->label('Especificaciones técnicas')
+                    ->keyLabel('Propiedad (ej. Material)')
+                    ->valueLabel('Valor (ej. Bronce cromado)')
+                    ->columnSpanFull(),
                 FileUpload::make('image')
-                    ->image(),
-                TextInput::make('images'),
-                TextInput::make('datasheet'),
+                    ->label('Imagen principal')
+                    ->image()
+                    ->directory('products')
+                    ->imageEditor(),
+                FileUpload::make('images')
+                    ->label('Galería de imágenes')
+                    ->image()
+                    ->multiple()
+                    ->reorderable()
+                    ->directory('products/gallery'),
+                FileUpload::make('datasheet')
+                    ->label('Ficha técnica / Plano (PDF)')
+                    ->acceptedFileTypes(['application/pdf'])
+                    ->directory('products/datasheets')
+                    ->maxSize(10240),
                 Toggle::make('is_featured')
                     ->required(),
                 Toggle::make('is_active')
