@@ -22,6 +22,10 @@ class SettingResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'site-name';
 
+    protected static ?string $navigationLabel = 'Configuración';
+    protected static ?string $modelLabel = 'configuración';
+    protected static ?string $pluralModelLabel = 'configuración';
+
     public static function form(Schema $schema): Schema
     {
         return SettingForm::configure($schema);

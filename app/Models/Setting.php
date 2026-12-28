@@ -15,6 +15,7 @@ class Setting extends Model
         'address',
         'logo',
         'home_banner',
+        'home_banners',
         'about_banner',
         'contact_banner',
         'catalogo_banner',
@@ -25,6 +26,13 @@ class Setting extends Model
         'youtube_url',
         'tiktok_url',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'home_banners' => 'array',
+        ];
+    }
 
     protected static array $fileFields = [
         'logo',
@@ -44,6 +52,16 @@ class Setting extends Model
                     Storage::disk('public')->delete($old);
                 }
             }
+
+            if ($setting->isDirty('home_banners')) {
+                $oldBanners = (array) ($setting->getOriginal('home_banners') ?? []);
+                $newBanners = (array) ($setting->home_banners ?? []);
+                $removed = array_diff($oldBanners, $newBanners);
+
+                if (! empty($removed)) {
+                    Storage::disk('public')->delete(array_values($removed));
+                }
+            }
         });
 
         static::deleting(function (Setting $setting): void {
@@ -51,6 +69,10 @@ class Setting extends Model
                 if ($setting->{$field}) {
                     Storage::disk('public')->delete($setting->{$field});
                 }
+            }
+
+            if (! empty($setting->home_banners)) {
+                Storage::disk('public')->delete((array) $setting->home_banners);
             }
         });
     }
